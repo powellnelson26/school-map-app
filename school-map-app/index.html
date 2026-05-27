@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barker Road Middle School Map</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    overflow:hidden;
+}
+
+.topbar{
+    background:#111827;
+    height:70px;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    gap:15px;
+    border-bottom:1px solid #334155;
+}
+
+.topbar h1{
+    margin:0;
+    font-size:24px;
+}
+
+.search{
+    flex:1;
+}
+
+.search input{
+    width:100%;
+    max-width:400px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+}
+
+.container{
+    display:flex;
+    height:calc(100vh - 70px);
+}
+
+.sidebar{
+    width:300px;
+    background:#1e293b;
+    overflow-y:auto;
+    padding:20px;
+    border-right:1px solid #334155;
+}
+
+.room{
+    background:#334155;
+    margin-bottom:12px;
+    padding:15px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.room:hover{
+    background:#475569;
+    transform:translateY(-2px);
+}
+
+.map{
+    flex:1;
+    overflow:auto;
+    position:relative;
+    background:#020617;
+}
+
+.map img{
+    width:1400px;
+    display:block;
+}
+
+.pin{
+    width:24px;
+    height:24px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+    border:3px solid white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.pin:hover{
+    transform:scale(1.2);
+}
+
+.info{
+    position:absolute;
+    right:20px;
+    bottom:20px;
+    width:300px;
+    background:rgba(15,23,42,0.95);
+    padding:20px;
+    border-radius:18px;
+    border:1px solid #475569;
+}
+
+.info h2{
+    margin-top:0;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+
+<h1>🏫 Barker Road Middle School</h1>
+
+<div class="search">
+<input type="text" id="searchBox" placeholder="Search locations...">
+</div>
+
+<button onclick="zoomIn()">+</button>
+<button onclick="zoomOut()">-</button>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div class="room" onclick="showInfo('Library','Books and study area.')">
+📚 Library
+</div>
+
+<div class="room" onclick="showInfo('Large Gym','Main gymnasium.')">
+🏀 Large Gym
+</div>
+
+<div class="room" onclick="showInfo('Pool','Swimming pool area.')">
+🏊 Pool
+</div>
+
+<div class="room" onclick="showInfo('Cafeteria','Student lunch area.')">
+🍕 Cafeteria
+</div>
+
+<div class="room" onclick="showInfo('Auditorium','School performances and events.')">
+🎭 Auditorium
+</div>
+
+<div class="room" onclick="showInfo('Main Office','Administration office.')">
+🏢 Main Office
+</div>
+
+</div>
+
+<div class="map">
+
+<img src="schoolmap.jpg" id="mapImage">
+
+<!-- LIBRARY -->
+<div class="pin"
+style="top:120px; left:500px;"
+onclick="showInfo('Library','Books and study area.')">
+</div>
+
+<!-- LARGE GYM -->
+<div class="pin"
+style="top:350px; left:250px;"
+onclick="showInfo('Large Gym','Main gymnasium.')">
+</div>
+
+<!-- POOL -->
+<div class="pin"
+style="top:520px; left:320px;"
+onclick="showInfo('Pool','Swimming pool area.')">
+</div>
+
+<!-- CAFETERIA -->
+<div class="pin"
+style="top:520px; left:600px;"
+onclick="showInfo('Cafeteria','Student lunch area.')">
+</div>
+
+<!-- AUDITORIUM -->
+<div class="pin"
+style="top:520px; left:900px;"
+onclick="showInfo('Auditorium','School performances and events.')">
+</div>
+
+<!-- MAIN OFFICE -->
+<div class="pin"
+style="top:620px; left:760px;"
+onclick="showInfo('Main Office','Administration office.')">
+</div>
+
+<div class="info" id="infoBox">
+
+<h2>Welcome</h2>
+
+<p>
+Click a location on the map.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let zoom = 1;
+
+function zoomIn(){
+    zoom += 0.1;
+    updateZoom();
+}
+
+function zoomOut(){
+    zoom -= 0.1;
+
+    if(zoom < 0.5){
+        zoom = 0.5;
+    }
+
+    updateZoom();
+}
+
+function updateZoom(){
+
+    const map = document.getElementById("mapImage");
+
+    map.style.transform = `scale(${zoom})`;
+    map.style.transformOrigin = "top left";
+}
+
+function showInfo(title, description){
+
+    document.getElementById("infoBox").innerHTML = `
+        <h2>${title}</h2>
+        <p>${description}</p>
+    `;
+}
+
+document.getElementById("searchBox").addEventListener("input", function(){
+
+    const value = this.value.toLowerCase();
+
+    const rooms = document.querySelectorAll(".room");
+
+    rooms.forEach(room => {
+
+        if(room.innerText.toLowerCase().includes(value)){
+            room.style.display = "block";
+        }
+        else{
+            room.style.display = "none";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
